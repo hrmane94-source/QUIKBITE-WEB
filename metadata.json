@@ -1,0 +1,6 @@
+{
+  "name": "QuickBite",
+  "description": "Campus canteen pre-ordering and instant UPI digital pickup-token platform for college students in Maharashtra, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --qb-obsidian: #0E0B0A;
+  --qb-obsidian-card: #171312;
+  --qb-ivory: #FAF9F4;
+  --qb-stone: #F2EFE9;
+  --qb-surface: #FFFFFF;
+  --qb-flame: #D92B24;
+  --qb-crimson: #A61E1E;
+  --qb-saffron: #F59E0B;
+  --qb-blush: #FFE8E6;
+  --qb-ink: #1A1716;
+  --qb-slate: #5C5552;
+  --qb-emerald: #16A34A;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--qb-ivory);
+    color: var(--qb-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.035em;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.qb-dot-matrix {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.qb-glass-panel {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.qb-hairline {
+  border: 1px solid rgba(26, 23, 22, 0.08);
+}
+
+.qb-shadow-card {
+  box-shadow:
+    0 20px 44px -16px rgba(26, 23, 22, 0.1),
+    0 2px 8px -2px rgba(26, 23, 22, 0.04);
+}
+
+@keyframes qb-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.qb-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: qb-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.qb-marquee-wrapper:hover .qb-marquee-track {
+  animation-play-state: paused;
+}
+
+.qb-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.qb-reveal.qb-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes qb-emerald-beacon {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.55;
+  }
+}
+
+.qb-intro-emerald-dot {
+  animation: qb-emerald-beacon 1.1s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qb-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .qb-marquee-track {
+    animation: none;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
